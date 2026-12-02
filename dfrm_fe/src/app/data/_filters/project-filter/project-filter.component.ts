@@ -2,9 +2,10 @@ import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from
 import { CdmsService } from 'src/_services/cdms.service';
 
 @Component({
-  selector: 'app-project-filter',
-  templateUrl: './project-filter.component.html',
-  styleUrls: ['./project-filter.component.css']
+    selector: 'app-project-filter',
+    templateUrl: './project-filter.component.html',
+    styleUrls: ['./project-filter.component.css'],
+    standalone: false
 })
 export class ProjectFilterComponent implements OnChanges {
   @Input() selectedDataset!: number;

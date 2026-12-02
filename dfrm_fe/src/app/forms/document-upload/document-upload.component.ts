@@ -12,9 +12,10 @@ import { AlertService } from 'src/_services/alert.service';
 import { AuthService } from 'src/_services/auth.service';
 
 @Component({
-  selector: 'app-document-upload',
-  templateUrl: './document-upload.component.html',
-  styleUrls: ['./document-upload.component.css']
+    selector: 'app-document-upload',
+    templateUrl: './document-upload.component.html',
+    styleUrls: ['./document-upload.component.css'],
+    standalone: false
 })
 export class DocumentUploadComponent implements OnInit {
   @Input() context!: DocumentsComponent

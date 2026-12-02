@@ -8,8 +8,9 @@ import { ActivityService } from 'src/_services/activity.service';
 import { TaskService } from 'src/_services/task.service';
 
 @Component({
-  selector: 'app-data-page',
-  templateUrl: './data-page.component.html'
+    selector: 'app-data-page',
+    templateUrl: './data-page.component.html',
+    standalone: false
 })
 export class DataPageComponent {
 

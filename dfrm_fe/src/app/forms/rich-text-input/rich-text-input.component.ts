@@ -7,9 +7,10 @@ import { InputBase } from 'src/_inputs/input-base';
 //https://sibiraj-s.github.io/ngx-editor/
 
 @Component({
-  selector: 'app-rich-text-input',
-  templateUrl: './rich-text-input.component.html',
-  styleUrls: ['./rich-text-input.component.css'],
+    selector: 'app-rich-text-input',
+    templateUrl: './rich-text-input.component.html',
+    styleUrls: ['./rich-text-input.component.css'],
+    standalone: false
 })
 export class RichTextInputComponent implements OnInit, OnDestroy {
   @Input() input!: InputBase<string>;

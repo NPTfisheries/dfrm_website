@@ -3,9 +3,10 @@ import { ICellRendererAngularComp } from 'ag-grid-angular';
 import { ICellRendererParams } from 'ag-grid-community';
 
 @Component({
-  selector: 'app-boolean-renderer',
-  template:  `<div class="icon-wrapper"><i [class]="icon_class" [style]="icon_style"></i><div>`,
-  styleUrls: ['../renderers.css']
+    selector: 'app-boolean-renderer',
+    template: `<div class="icon-wrapper"><i [class]="icon_class" [style]="icon_style"></i><div>`,
+    styleUrls: ['../renderers.css'],
+    standalone: false
 })
 export class BooleanRendererComponent implements ICellRendererAngularComp {
 

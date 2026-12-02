@@ -2,9 +2,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { buildImageUrl } from 'src/_utilities/buildImageUrl';
 
 @Component({
-  selector: 'app-invasive-species',
-  templateUrl: './invasive-species.component.html',
-  styleUrls: ['./invasive-species.component.css']
+    selector: 'app-invasive-species',
+    templateUrl: './invasive-species.component.html',
+    styleUrls: ['./invasive-species.component.css'],
+    standalone: false
 })
 export class InvasiveSpeciesComponent implements OnInit {
 

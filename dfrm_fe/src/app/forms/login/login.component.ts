@@ -9,8 +9,9 @@ import { AlertService } from 'src/_services/alert.service';
 
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html'
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    standalone: false
 })
 export class LoginComponent implements OnInit {
   form!: FormGroup;

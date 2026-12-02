@@ -7,8 +7,9 @@ import { LinkButtonRendererComponent } from 'src/_renderers/link-button-renderer
 import { ActivityEditRendererComponent } from 'src/_renderers/activity-edit-renderer/activity-edit-renderer.component';
 
 @Component({
-  selector: 'app-activities-page',
-  templateUrl: './activities-page.component.html'
+    selector: 'app-activities-page',
+    templateUrl: './activities-page.component.html',
+    standalone: false
 })
 export class ActivitiesPageComponent {
 

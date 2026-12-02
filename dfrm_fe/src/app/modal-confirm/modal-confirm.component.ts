@@ -5,8 +5,9 @@ import { DocumentsComponent } from '../documents/documents.component';
 import { BackendService } from 'src/_services/backend.service';
 
 @Component({
-  selector: 'app-modal-confirm',
-  templateUrl: './modal-confirm.component.html'
+    selector: 'app-modal-confirm',
+    templateUrl: './modal-confirm.component.html',
+    standalone: false
 })
 export class ModalConfirmComponent {
 

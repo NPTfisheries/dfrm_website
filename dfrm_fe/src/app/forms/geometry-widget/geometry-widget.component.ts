@@ -19,9 +19,10 @@ import { ScaleLine, defaults as defaultControls } from 'ol/control'
 import GeoJSON from 'ol/format/GeoJSON'
 
 @Component({
-  selector: 'app-geometry-widget',
-  templateUrl: './geometry-widget.component.html',
-  styleUrls: ['./geometry-widget.component.css']
+    selector: 'app-geometry-widget',
+    templateUrl: './geometry-widget.component.html',
+    styleUrls: ['./geometry-widget.component.css'],
+    standalone: false
 })
 export class GeometryWidgetComponent implements OnInit {
 

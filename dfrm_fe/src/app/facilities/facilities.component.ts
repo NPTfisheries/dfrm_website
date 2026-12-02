@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { FacilityService } from 'src/_services/facility.service';
 
 @Component({
-  selector: 'app-facilities',
-  templateUrl: './facilities.component.html'
+    selector: 'app-facilities',
+    templateUrl: './facilities.component.html',
+    standalone: false
 })
 export class FacilitiesComponent implements OnInit {
 

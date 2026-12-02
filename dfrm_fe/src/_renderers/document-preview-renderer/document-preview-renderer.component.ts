@@ -5,9 +5,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DocumentInfoComponent } from 'src/app/documents/document-info/document-info.component';
 
 @Component({
-  selector: 'app-document-preview',
-  template: `<div class="icon-wrapper"><i (click)="previewDocument()" class="fa-regular fa-eye ag-clickable"></i></div>`,
-  styleUrls: ['../renderers.css']
+    selector: 'app-document-preview',
+    template: `<div class="icon-wrapper"><i (click)="previewDocument()" class="fa-regular fa-eye ag-clickable"></i></div>`,
+    styleUrls: ['../renderers.css'],
+    standalone: false
 })
 export class DocumentPreviewRendererComponent implements ICellRendererAngularComp {
   private params: any;

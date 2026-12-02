@@ -3,9 +3,10 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Document } from 'src/_models/interfaces';
 
 @Component({
-  selector: 'app-document-info',
-  templateUrl: './document-info.component.html',
-  styleUrls: ['./document-info.component.css']
+    selector: 'app-document-info',
+    templateUrl: './document-info.component.html',
+    styleUrls: ['./document-info.component.css'],
+    standalone: false
 })
 export class DocumentInfoComponent {
 

@@ -6,8 +6,9 @@ import { buildImageUrl } from 'src/_utilities/buildImageUrl';
 import { FacilityService } from 'src/_services/facility.service';
 
 @Component({
-  selector: 'app-facility-detail',
-  templateUrl: './facility-detail.component.html'
+    selector: 'app-facility-detail',
+    templateUrl: './facility-detail.component.html',
+    standalone: false
 })
 export class FacilityDetailComponent implements OnInit {
   

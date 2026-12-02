@@ -8,8 +8,9 @@ import { Subscription } from 'rxjs';
 import { ListPageComponent } from 'src/app/list-page/list-page.component';
 
 @Component({
-  selector: 'app-image-upload',
-  templateUrl: './image-upload.component.html'
+    selector: 'app-image-upload',
+    templateUrl: './image-upload.component.html',
+    standalone: false
 })
 export class ImageUploadComponent implements OnInit {
 

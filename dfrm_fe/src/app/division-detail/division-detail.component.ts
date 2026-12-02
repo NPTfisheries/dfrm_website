@@ -5,8 +5,9 @@ import { buildImageUrl } from 'src/_utilities/buildImageUrl';
 import { DivisionService } from 'src/_services/division.service';
 
 @Component({
-  selector: 'app-division-detail',
-  templateUrl: './division-detail.component.html'
+    selector: 'app-division-detail',
+    templateUrl: './division-detail.component.html',
+    standalone: false
 })
 export class DivisionDetailComponent implements OnInit {
 

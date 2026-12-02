@@ -11,8 +11,9 @@ import { LookUpService } from 'src/_services/lookup.service';
 import { LocationService } from 'src/_services/location.service';
 
 @Component({
-  selector: 'app-dynamic-form-input',
-  templateUrl: './dynamic-form-input.component.html'
+    selector: 'app-dynamic-form-input',
+    templateUrl: './dynamic-form-input.component.html',
+    standalone: false
 })
 export class DynamicFormInputComponent implements OnInit {
   @Input() input!: InputBase<string>;

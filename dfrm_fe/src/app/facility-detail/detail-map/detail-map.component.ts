@@ -4,9 +4,10 @@ import * as L from 'leaflet';
 import { formatPhone } from 'src/_utilities/formatPhone';
 
 @Component({
-  selector: 'app-detail-map',
-  templateUrl: './detail-map.component.html',
-  styleUrls: ['./detail-map.component.css']
+    selector: 'app-detail-map',
+    templateUrl: './detail-map.component.html',
+    styleUrls: ['./detail-map.component.css'],
+    standalone: false
 })
 export class DetailMapComponent implements AfterViewInit {
 

@@ -9,10 +9,11 @@ import { projectleaderAccess } from 'src/_utilities/permission-util';
 import { AuthService } from 'src/_services/auth.service';
 
 @Component({
-  selector: 'app-delete-button-renderer',
-  template: `<div class="icon-wrapper">
+    selector: 'app-delete-button-renderer',
+    template: `<div class="icon-wrapper">
                 <i (click)="onDeleteClick()" *ngIf="renderButton()" class="fa-regular fa-trash-can ag-clickable"></i></div>`,
-  styleUrls: ['../renderers.css']
+    styleUrls: ['../renderers.css'],
+    standalone: false
 })
 export class DeleteButtonRendererComponent implements ICellRendererAngularComp {
 

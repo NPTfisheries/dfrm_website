@@ -6,8 +6,9 @@ import { BackendService } from 'src/_services/backend.service';
 import { AlertService } from 'src/_services/alert.service';
 
 @Component({
-  selector: 'app-password-update',
-  templateUrl: './password-update.component.html'
+    selector: 'app-password-update',
+    templateUrl: './password-update.component.html',
+    standalone: false
 })
 export class PasswordUpdateComponent {
   form!: FormGroup;

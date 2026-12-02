@@ -17,10 +17,11 @@ import { LocationService } from 'src/_services/location.service';
 import { ImageService } from 'src/_services/image.service';
 
 @Component({
-  selector: 'app-edit-button-renderer',
-  template: `<div class="icon-wrapper d-flex align-items-center" >
+    selector: 'app-edit-button-renderer',
+    template: `<div class="icon-wrapper d-flex align-items-center" >
                 <i (click)="onEditClick()" *ngIf="renderButton()" class="fa-regular fa-pen-to-square ag-clickable"></i></div>`,
-  styleUrls: ['../renderers.css']
+    styleUrls: ['../renderers.css'],
+    standalone: false
 })
 export class EditButtonRendererComponent implements ICellRendererAngularComp {
 

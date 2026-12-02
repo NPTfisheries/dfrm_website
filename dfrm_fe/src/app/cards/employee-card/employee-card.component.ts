@@ -3,9 +3,10 @@ import { Router } from '@angular/router';
 import { buildImageUrl } from 'src/_utilities/buildImageUrl';
 
 @Component({
-  selector: 'app-employee-card',
-  templateUrl: './employee-card.component.html',
-  styleUrls: ['./employee-card.component.css']
+    selector: 'app-employee-card',
+    templateUrl: './employee-card.component.html',
+    styleUrls: ['./employee-card.component.css'],
+    standalone: false
 })
 export class EmployeeCardComponent {
 

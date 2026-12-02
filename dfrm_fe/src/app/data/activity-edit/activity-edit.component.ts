@@ -6,9 +6,10 @@ import { ActivatedRoute } from '@angular/router';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-activity-edit',
-  templateUrl: './activity-edit.component.html',
-  styleUrls: ['./activity-edit.component.css']
+    selector: 'app-activity-edit',
+    templateUrl: './activity-edit.component.html',
+    styleUrls: ['./activity-edit.component.css'],
+    standalone: false
 })
 export class ActivityEditComponent {
   today = new Date().toISOString().slice(0, 10); // max value for date inputs

@@ -6,8 +6,9 @@ import { buildImageUrl } from 'src/_utilities/buildImageUrl';
 
 
 @Component({
-  selector: 'app-facility-popup',
-  templateUrl: './facility-popup.component.html'
+    selector: 'app-facility-popup',
+    templateUrl: './facility-popup.component.html',
+    standalone: false
 })
 export class FacilityPopupComponent {
   @Input() facility: any;

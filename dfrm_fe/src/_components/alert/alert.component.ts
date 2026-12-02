@@ -5,7 +5,10 @@ import { Subscription } from 'rxjs';
 import { Alert, AlertType, AlertOptions } from 'src/_models/alerts';
 import { AlertService } from 'src/_services/alert.service';
 
-@Component({ selector: 'alert', templateUrl: 'alert.component.html' })
+@Component({
+    selector: 'alert', templateUrl: 'alert.component.html',
+    standalone: false
+})
 export class AlertComponent implements OnInit, OnDestroy {
     @Input() id = 'default-alert';
     @Input() fade = true;

@@ -3,8 +3,9 @@ import { Router } from '@angular/router';
 import { buildImageUrl } from 'src/_utilities/buildImageUrl';
 
 @Component({
-  selector: 'app-card',
-  templateUrl: './card.component.html'
+    selector: 'app-card',
+    templateUrl: './card.component.html',
+    standalone: false
 })
 export class CardComponent implements OnInit {
 

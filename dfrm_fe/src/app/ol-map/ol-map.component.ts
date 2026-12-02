@@ -31,9 +31,10 @@ const colors = [
 ];
 
 @Component({
-  selector: 'app-ol-map',
-  templateUrl: './ol-map.component.html',
-  styleUrls: ['./ol-map.component.css']
+    selector: 'app-ol-map',
+    templateUrl: './ol-map.component.html',
+    styleUrls: ['./ol-map.component.css'],
+    standalone: false
 })
 export class OlMapComponent implements OnInit, AfterViewInit {
 

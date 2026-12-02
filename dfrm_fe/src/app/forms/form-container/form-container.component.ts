@@ -8,8 +8,9 @@ import { DynamicFormComponent } from '../dynamic-form/dynamic-form.component';
 import { ListPageComponent } from 'src/app/list-page/list-page.component';
 
 @Component({
-  selector: 'app-form-container',
-  templateUrl: './form-container.component.html'
+    selector: 'app-form-container',
+    templateUrl: './form-container.component.html',
+    standalone: false
 })
 export class FormContainerComponent implements OnInit {
 

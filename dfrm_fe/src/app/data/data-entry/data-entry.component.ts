@@ -10,8 +10,9 @@ import { InstrumentService } from 'src/_services/instrument.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-data-entry',
-  templateUrl: './data-entry.component.html'
+    selector: 'app-data-entry',
+    templateUrl: './data-entry.component.html',
+    standalone: false
 })
 export class DataEntryComponent implements OnInit {
 

@@ -7,10 +7,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { buildImageUrl } from 'src/_utilities/buildImageUrl';
 
 @Component({
-  selector: 'app-image-preview-renderer',
-  template: `<div class="icon-wrapper"><i (click)="previewImage()" class="fa-regular fa-eye ag-clickable"></i></div>`,
-  styleUrls: ['../renderers.css']
-
+    selector: 'app-image-preview-renderer',
+    template: `<div class="icon-wrapper"><i (click)="previewImage()" class="fa-regular fa-eye ag-clickable"></i></div>`,
+    styleUrls: ['../renderers.css'],
+    standalone: false
 })
 export class ImagePreviewRendererComponent implements ICellRendererAngularComp {
   private params: any;

@@ -5,9 +5,10 @@ import { DivisionService } from 'src/_services/division.service';
 import { Division } from 'src/_models/interfaces';
 
 @Component({
-  selector: 'app-detail-task',
-  templateUrl: './detail-task.component.html',
-  styleUrls: ['./detail-task.component.css']
+    selector: 'app-detail-task',
+    templateUrl: './detail-task.component.html',
+    styleUrls: ['./detail-task.component.css'],
+    standalone: false
 })
 export class DetailTaskComponent implements OnInit {
 

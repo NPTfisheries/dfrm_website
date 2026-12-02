@@ -12,8 +12,9 @@ import { professionalAccess } from 'src/_utilities/permission-util';
 import { DocumentService } from 'src/_services/document.service';
 
 @Component({
-  selector: 'app-documents',
-  templateUrl: './documents.component.html'
+    selector: 'app-documents',
+    templateUrl: './documents.component.html',
+    standalone: false
 })
 export class DocumentsComponent implements OnInit {
   @ViewChild(AgGridAngular) agGrid!: AgGridAngular;

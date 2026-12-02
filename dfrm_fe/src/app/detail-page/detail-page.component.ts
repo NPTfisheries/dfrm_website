@@ -8,8 +8,9 @@ import { Task } from 'src/_models/interfaces';
 
 // Project Detail
 @Component({
-  selector: 'app-detail-page',
-  templateUrl: './detail-page.component.html'
+    selector: 'app-detail-page',
+    templateUrl: './detail-page.component.html',
+    standalone: false
 })
 export class DetailPageComponent implements OnInit {
 

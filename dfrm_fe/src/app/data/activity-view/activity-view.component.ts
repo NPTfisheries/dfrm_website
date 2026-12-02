@@ -5,8 +5,9 @@ import { ActivatedRoute } from '@angular/router';
 import { Activity } from 'src/_models/interfaces';
 
 @Component({
-  selector: 'app-activity-view',
-  templateUrl: './activity-view.component.html'
+    selector: 'app-activity-view',
+    templateUrl: './activity-view.component.html',
+    standalone: false
 })
 export class ActivityViewComponent {
 

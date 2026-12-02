@@ -6,10 +6,11 @@ import { Subscription } from 'rxjs';
 import { AuthService } from 'src/_services/auth.service';
 
 @Component({
-  selector: 'app-activity-edit-renderer',
-  template: `<div class="icon-wrapper d-flex align-items-center" >
+    selector: 'app-activity-edit-renderer',
+    template: `<div class="icon-wrapper d-flex align-items-center" >
                 <i (click)="onEditClick()" *ngIf="renderButton()" class="fa-regular fa-pen-to-square ag-clickable"></i></div>`,
-  styleUrls: ['../renderers.css']
+    styleUrls: ['../renderers.css'],
+    standalone: false
 })
 export class ActivityEditRendererComponent implements ICellRendererAngularComp {
 

@@ -2,8 +2,9 @@ import { Component, Input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-html-sanitizer',
-  template: '<div class="container"><div [innerHTML]="transformHTML(this.html)" [class]="class"></div></div>',
+    selector: 'app-html-sanitizer',
+    template: '<div class="container"><div [innerHTML]="transformHTML(this.html)" [class]="class"></div></div>',
+    standalone: false
 })
 export class HtmlSanitizerComponent {
   String = String;

@@ -5,9 +5,10 @@ import { LookUpService } from 'src/_services/lookup.service';
 
 
 @Component({
-  selector: 'app-invasives',
-  templateUrl: './invasives.component.html',
-  styleUrls: ['./invasives.component.css']
+    selector: 'app-invasives',
+    templateUrl: './invasives.component.html',
+    styleUrls: ['./invasives.component.css'],
+    standalone: false
 })
 export class InvasivesComponent implements OnInit {
 

@@ -5,9 +5,10 @@ import { ICellRendererParams } from 'ag-grid-community';
 import { getRouteType } from 'src/_utilities/route-utils';
 
 @Component({
-  selector: 'app-link-button-renderer',
-  template: `<div class="icon-wrapper"><i (click)="onClick()" class="fa-regular fa-eye ag-clickable"></i><div>`,
-  styleUrls: ['../renderers.css']
+    selector: 'app-link-button-renderer',
+    template: `<div class="icon-wrapper"><i (click)="onClick()" class="fa-regular fa-eye ag-clickable"></i><div>`,
+    styleUrls: ['../renderers.css'],
+    standalone: false
 })
 
 export class LinkButtonRendererComponent implements ICellRendererAngularComp {

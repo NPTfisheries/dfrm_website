@@ -2,8 +2,9 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
 
 @Component({
-  selector: 'app-file-input',
-  templateUrl: './file-input.component.html'
+    selector: 'app-file-input',
+    templateUrl: './file-input.component.html',
+    standalone: false
 })
 export class FileInputComponent implements OnInit {
   @Input() form!: FormGroup;

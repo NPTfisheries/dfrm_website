@@ -6,8 +6,9 @@ import { InputControlService } from 'src/_services/input-control.service';
 import { BackendService } from 'src/_services/backend.service';
 
 @Component({
-  selector: 'app-dynamic-form',
-  templateUrl: './dynamic-form.component.html'
+    selector: 'app-dynamic-form',
+    templateUrl: './dynamic-form.component.html',
+    standalone: false
 })
 export class DynamicFormComponent implements OnInit {
 

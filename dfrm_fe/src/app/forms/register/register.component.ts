@@ -9,8 +9,9 @@ import { ListPageComponent } from 'src/app/list-page/list-page.component';
 import { UserService } from 'src/_services/user.service';
 
 @Component({
-  selector: 'app-register',
-  templateUrl: './register.component.html'
+    selector: 'app-register',
+    templateUrl: './register.component.html',
+    standalone: false
 })
 export class RegisterComponent implements OnInit {
 

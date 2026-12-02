@@ -26,9 +26,10 @@ import { LocationService } from 'src/_services/location.service';
 import { InstrumentService } from 'src/_services/instrument.service';
 
 @Component({
-  selector: 'app-list-page',
-  templateUrl: './list-page.component.html',
-  styleUrls: ['./list-page.component.css']
+    selector: 'app-list-page',
+    templateUrl: './list-page.component.html',
+    styleUrls: ['./list-page.component.css'],
+    standalone: false
 })
 export class ListPageComponent implements OnInit, OnDestroy {
 

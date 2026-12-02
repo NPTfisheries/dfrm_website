@@ -6,8 +6,9 @@ import { ProjectService } from 'src/_services/project.service';
 import { getRouteType } from 'src/_utilities/route-utils';
 
 @Component({
-  selector: 'app-card-page',
-  templateUrl: './card-page.component.html'
+    selector: 'app-card-page',
+    templateUrl: './card-page.component.html',
+    standalone: false
 })
 export class CardPageComponent implements OnInit {
 
