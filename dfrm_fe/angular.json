@@ -77,10 +77,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "dfrm_fe:build:production"
+              "buildTarget": "dfrm_fe:build:production"
             },
             "development": {
-              "browserTarget": "dfrm_fe:build:development"
+              "buildTarget": "dfrm_fe:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -88,7 +88,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "dfrm_fe:build"
+            "buildTarget": "dfrm_fe:build"
           }
         },
         "test": {
