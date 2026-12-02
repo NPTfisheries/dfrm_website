@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 import { buildImageUrl } from 'src/_utilities/buildImageUrl';
@@ -13,6 +13,7 @@ import { LocationService } from 'src/_services/location.service';
 @Component({
     selector: 'app-dynamic-form-input',
     templateUrl: './dynamic-form-input.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DynamicFormInputComponent implements OnInit {

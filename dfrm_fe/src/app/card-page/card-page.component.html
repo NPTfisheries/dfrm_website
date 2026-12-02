@@ -8,19 +8,19 @@
   <h2 class="divider gradient-hr my-5"></h2>
   <div class="container my-5">
     <!-- <pre><p>{{ department?.description }}</p></pre> -->
-    <app-html-sanitizer [html]="department?.description"></app-html-sanitizer>
+    <app-html-sanitizer [html]="$safeNavigationMigration(department?.description)"></app-html-sanitizer>
   </div>
   <div>
     <h2 class="bar-title">Administrative Staff</h2>
     <div class="employee-bar">
       @if (department?.manager?.id) {
-        <app-employee-card [data]="department?.manager"></app-employee-card>
+        <app-employee-card [data]="$safeNavigationMigration(department?.manager)"></app-employee-card>
       }
       @if (department?.deputy?.id) {
-        <app-employee-card [data]="department?.deputy"></app-employee-card>
+        <app-employee-card [data]="$safeNavigationMigration(department?.deputy)"></app-employee-card>
       }
       @if (department?.assistant?.id) {
-        <app-employee-card [data]="department?.assistant"></app-employee-card>
+        <app-employee-card [data]="$safeNavigationMigration(department?.assistant)"></app-employee-card>
       }
     </div>
   </div>

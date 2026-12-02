@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, Input } from '@angular/core';
+import { Component, OnDestroy, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Editor, Toolbar } from 'ngx-editor';
 
@@ -10,6 +10,7 @@ import { InputBase } from 'src/_inputs/input-base';
     selector: 'app-rich-text-input',
     templateUrl: './rich-text-input.component.html',
     styleUrls: ['./rich-text-input.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RichTextInputComponent implements OnInit, OnDestroy {

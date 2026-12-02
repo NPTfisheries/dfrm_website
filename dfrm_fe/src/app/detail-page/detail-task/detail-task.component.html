@@ -4,7 +4,7 @@
       <div
         class="container rounded-border bg-dark my-5">
         <div class="col-md-4 banner-container-div">
-          <img [src]="buildImageUrl(division?.img_banner?.image)" alt="Image" class="banner-image-div rounded-top">
+          <img [src]="buildImageUrl($safeNavigationMigration(division?.img_banner?.image))" alt="Image" class="banner-image-div rounded-top">
         </div>
         <h2 class="text-yellow text-center">{{division.name}}</h2>
         <div class="container">

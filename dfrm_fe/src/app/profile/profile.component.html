@@ -28,11 +28,11 @@
       <h4 class="text-lightgray">Email: <a class="text-yellow" href="mailto:{{data?.email}}">{{ data?.email }}</a></h4>
       <!-- <br> -->
       @if (data?.profile?.work_phone) {
-        <h4 class="text-lightgray">Work Phone: {{ formatPhone(data?.profile?.work_phone) }}</h4>
+        <h4 class="text-lightgray">Work Phone: {{ formatPhone($safeNavigationMigration(data?.profile?.work_phone)) }}</h4>
       }
       <!-- <br> -->
       @if (data?.profile?.mobile_phone) {
-        <h4 class="text-lightgray">Mobile Phone: {{ formatPhone(data?.profile?.mobile_phone) }}</h4>
+        <h4 class="text-lightgray">Mobile Phone: {{ formatPhone($safeNavigationMigration(data?.profile?.mobile_phone)) }}</h4>
       }
       <!-- <br> -->
     </div>
@@ -41,7 +41,7 @@
       <!-- <pre>
       <h4 class="text-lightgray">{{ data?.profile?.bio }}</h4>
     </pre> -->
-    <app-html-sanitizer [html]="data?.profile?.bio" class="text-lightgray"></app-html-sanitizer>
+    <app-html-sanitizer [html]="$safeNavigationMigration(data?.profile?.bio)" class="text-lightgray"></app-html-sanitizer>
     <br>
       <hr class="card-hr" />
     </div>

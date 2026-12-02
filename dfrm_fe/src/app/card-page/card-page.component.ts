@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DepartmentService } from 'src/_services/department.service';
 import { DivisionService } from 'src/_services/division.service';
@@ -8,6 +8,7 @@ import { getRouteType } from 'src/_utilities/route-utils';
 @Component({
     selector: 'app-card-page',
     templateUrl: './card-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CardPageComponent implements OnInit {

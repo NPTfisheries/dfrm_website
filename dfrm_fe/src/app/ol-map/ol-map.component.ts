@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Input, OnInit, ElementRef, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, Input, OnInit, ElementRef, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { FacilityPopupComponent } from '../facilities/facility-popup/facility-popup.component';
 
 import Map from 'ol/Map';
@@ -34,6 +34,7 @@ const colors = [
     selector: 'app-ol-map',
     templateUrl: './ol-map.component.html',
     styleUrls: ['./ol-map.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OlMapComponent implements OnInit, AfterViewInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { getRouteSlug } from 'src/_utilities/route-utils';
@@ -8,6 +8,7 @@ import { FacilityService } from 'src/_services/facility.service';
 @Component({
     selector: 'app-facility-detail',
     templateUrl: './facility-detail.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FacilityDetailComponent implements OnInit {

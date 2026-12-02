@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ICellRendererAngularComp } from 'ag-grid-angular';
 import { ICellRendererParams } from 'ag-grid-community';
 
@@ -6,6 +6,7 @@ import { ICellRendererParams } from 'ag-grid-community';
     selector: 'app-boolean-renderer',
     template: `<div class="icon-wrapper"><i [class]="icon_class" [style]="icon_style"></i><div>`,
     styleUrls: ['../renderers.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BooleanRendererComponent implements ICellRendererAngularComp {

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { InputBase } from 'src/_inputs/input-base';
 import { FormGroup } from '@angular/forms';
 
@@ -22,6 +22,7 @@ import GeoJSON from 'ol/format/GeoJSON'
     selector: 'app-geometry-widget',
     templateUrl: './geometry-widget.component.html',
     styleUrls: ['./geometry-widget.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeometryWidgetComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { GridApi, ColDef, SelectionOptions, SelectionColumnDef } from 'ag-grid-community';
 import { ActivityService } from 'src/_services/activity.service';
 import { Activity } from 'src/_models/interfaces';
@@ -9,6 +9,7 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
     selector: 'app-activity-edit',
     templateUrl: './activity-edit.component.html',
     styleUrls: ['./activity-edit.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ActivityEditComponent {

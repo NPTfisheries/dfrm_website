@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 import { InputBase } from 'src/_inputs/input-base';
@@ -8,6 +8,7 @@ import { BackendService } from 'src/_services/backend.service';
 @Component({
     selector: 'app-dynamic-form',
     templateUrl: './dynamic-form.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DynamicFormComponent implements OnInit {

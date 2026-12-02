@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ICellRendererAngularComp } from 'ag-grid-angular';
 import { ICellRendererParams } from 'ag-grid-community';
@@ -12,6 +12,7 @@ import { AuthService } from 'src/_services/auth.service';
                     <i (click)="onEditClick()" class="fa-regular fa-pen-to-square ag-clickable"></i>
                   }</div>`,
     styleUrls: ['../renderers.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ActivityEditRendererComponent implements ICellRendererAngularComp {

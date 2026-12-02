@@ -1,4 +1,4 @@
-import { Component, Input, HostListener } from '@angular/core';
+import { Component, Input, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DocumentsComponent } from '../documents/documents.component';
 
@@ -7,6 +7,7 @@ import { BackendService } from 'src/_services/backend.service';
 @Component({
     selector: 'app-modal-confirm',
     templateUrl: './modal-confirm.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ModalConfirmComponent {

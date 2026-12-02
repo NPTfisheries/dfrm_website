@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ICellRendererAngularComp } from 'ag-grid-angular';
 import { ICellRendererParams } from 'ag-grid-community';
 import { Subscription } from 'rxjs';
@@ -15,6 +15,7 @@ import { AuthService } from 'src/_services/auth.service';
                     <i (click)="onDeleteClick()" class="fa-regular fa-trash-can ag-clickable"></i>
                   }</div>`,
     styleUrls: ['../renderers.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DeleteButtonRendererComponent implements ICellRendererAngularComp {

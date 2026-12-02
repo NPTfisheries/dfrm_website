@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { InvasiveSpecies, LookUp } from 'src/_models/interfaces';
 import { InvasivesService } from 'src/_services/invasives.service';
 import { LookUpService } from 'src/_services/lookup.service';
@@ -8,6 +8,7 @@ import { LookUpService } from 'src/_services/lookup.service';
     selector: 'app-invasives',
     templateUrl: './invasives.component.html',
     styleUrls: ['./invasives.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InvasivesComponent implements OnInit {

@@ -14,18 +14,18 @@
       <h2 class="divider gradient-hr"></h2>
       <div class="container">
         <!-- <pre><p>{{ division.description }}</p></pre> -->
-        <app-html-sanitizer [html]="division?.description"></app-html-sanitizer>
+        <app-html-sanitizer [html]="$safeNavigationMigration(division?.description)"></app-html-sanitizer>
       </div>
       <h2 class="bar-title">Management Staff</h2>
       <div class="employee-bar">
         @if (division?.manager?.id) {
-          <app-employee-card [data]="division?.manager"></app-employee-card>
+          <app-employee-card [data]="$safeNavigationMigration(division?.manager)"></app-employee-card>
         }
         @if (division?.deputy?.id) {
-          <app-employee-card [data]="division?.deputy"></app-employee-card>
+          <app-employee-card [data]="$safeNavigationMigration(division?.deputy)"></app-employee-card>
         }
         @if (division?.assistant?.id) {
-          <app-employee-card [data]="division?.assistant"></app-employee-card>
+          <app-employee-card [data]="$safeNavigationMigration(division?.assistant)"></app-employee-card>
         }
       </div>
       <h2 class="divider gradient-hr my-5"></h2>

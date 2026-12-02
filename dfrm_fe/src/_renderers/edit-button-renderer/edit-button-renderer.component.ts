@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ICellRendererAngularComp } from 'ag-grid-angular';
 import { ICellRendererParams } from 'ag-grid-community';
 import { Subscription } from 'rxjs';
@@ -23,6 +23,7 @@ import { ImageService } from 'src/_services/image.service';
                     <i (click)="onEditClick()" class="fa-regular fa-pen-to-square ag-clickable"></i>
                   }</div>`,
     styleUrls: ['../renderers.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EditButtonRendererComponent implements ICellRendererAngularComp {

@@ -1,4 +1,4 @@
-import { Component, Input, AfterViewInit } from '@angular/core';
+import { Component, Input, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import * as L from 'leaflet';
 
 import { formatPhone } from 'src/_utilities/formatPhone';
@@ -7,6 +7,7 @@ import { formatPhone } from 'src/_utilities/formatPhone';
     selector: 'app-detail-map',
     templateUrl: './detail-map.component.html',
     styleUrls: ['./detail-map.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DetailMapComponent implements AfterViewInit {

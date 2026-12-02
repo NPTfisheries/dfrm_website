@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { GridApi, ColDef, SelectionOptions, SelectionColumnDef } from 'ag-grid-community';
 import { ActivityService } from 'src/_services/activity.service';
 import { TaskService } from 'src/_services/task.service';
@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-data-entry',
     templateUrl: './data-entry.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DataEntryComponent implements OnInit {

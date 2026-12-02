@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CdmsService } from 'src/_services/cdms.service';
 import { GridApi, ColDef, SelectionColumnDef, SelectionOptions } from 'ag-grid-community';
 
@@ -10,6 +10,7 @@ import { TaskService } from 'src/_services/task.service';
 @Component({
     selector: 'app-data-page',
     templateUrl: './data-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DataPageComponent {

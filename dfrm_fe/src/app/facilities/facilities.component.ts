@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FacilityService } from 'src/_services/facility.service';
 
 @Component({
     selector: 'app-facilities',
     templateUrl: './facilities.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FacilitiesComponent implements OnInit {

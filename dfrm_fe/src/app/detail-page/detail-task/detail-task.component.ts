@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { buildImageUrl } from 'src/_utilities/buildImageUrl';
 import { Task } from 'src/_models/interfaces';
 import { DivisionService } from 'src/_services/division.service';
@@ -8,6 +8,7 @@ import { Division } from 'src/_models/interfaces';
     selector: 'app-detail-task',
     templateUrl: './detail-task.component.html',
     styleUrls: ['./detail-task.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DetailTaskComponent implements OnInit {

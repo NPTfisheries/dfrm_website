@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ICellRendererAngularComp } from 'ag-grid-angular';
 import { ICellRendererParams } from 'ag-grid-community';
 
@@ -10,6 +10,7 @@ import { buildImageUrl } from 'src/_utilities/buildImageUrl';
     selector: 'app-image-preview-renderer',
     template: `<div class="icon-wrapper"><i (click)="previewImage()" class="fa-regular fa-eye ag-clickable"></i></div>`,
     styleUrls: ['../renderers.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ImagePreviewRendererComponent implements ICellRendererAngularComp {

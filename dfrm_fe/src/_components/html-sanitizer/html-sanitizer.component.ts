@@ -1,9 +1,10 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
     selector: 'app-html-sanitizer',
     template: '<div class="container"><div [innerHTML]="transformHTML(this.html)" [class]="class"></div></div>',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HtmlSanitizerComponent {

@@ -1,5 +1,5 @@
 <div class="banner-container">
-  <img class="banner-image" [src]="bannerImage" [alt]="data?.description" />
+  <img class="banner-image" [src]="bannerImage" [alt]="$safeNavigationMigration(data?.description)" />
 </div>
 <br>
   <div class="container my-5">
@@ -8,21 +8,21 @@
   <h2 class="divider gradient-hr"></h2>
   <div class="container my-5">
     <!-- <pre><p>{{ data?.description }}</p></pre> -->
-    <app-html-sanitizer [html]="data?.description"></app-html-sanitizer>
+    <app-html-sanitizer [html]="$safeNavigationMigration(data?.description)"></app-html-sanitizer>
   </div>
   @if (routeType === 'projects') {
     <h2 class="bar-title">Project Leaders</h2>
   }
   <div class="employee-bar">
     @if (data?.manager && data?.manager.email !== '') {
-      <app-employee-card [data]="data?.manager"></app-employee-card>
+      <app-employee-card [data]="$safeNavigationMigration(data?.manager)"></app-employee-card>
     }
     @if (data?.deputy && data?.deputy.email !== '') {
-      <app-employee-card [data]="data?.deputy"></app-employee-card>
+      <app-employee-card [data]="$safeNavigationMigration(data?.deputy)"></app-employee-card>
     }
     @if (data?.deputy && data?.assistant.email !== '') {
       <app-employee-card
-      [data]="data?.assistant"></app-employee-card>
+      [data]="$safeNavigationMigration(data?.assistant)"></app-employee-card>
     }
     @for (pl of data?.project_leader; track pl) {
       <div>

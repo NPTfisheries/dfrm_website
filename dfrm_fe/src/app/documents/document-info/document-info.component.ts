@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Document } from 'src/_models/interfaces';
 
@@ -6,6 +6,7 @@ import { Document } from 'src/_models/interfaces';
     selector: 'app-document-info',
     templateUrl: './document-info.component.html',
     styleUrls: ['./document-info.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DocumentInfoComponent {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { GridApi, ColDef, SelectionColumnDef, SelectionOptions } from 'ag-grid-community';
 import { ActivityService } from 'src/_services/activity.service';
 import { Activity } from 'src/_models/interfaces';
@@ -9,6 +9,7 @@ import { ActivityEditRendererComponent } from 'src/_renderers/activity-edit-rend
 @Component({
     selector: 'app-activities-page',
     templateUrl: './activities-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ActivitiesPageComponent {

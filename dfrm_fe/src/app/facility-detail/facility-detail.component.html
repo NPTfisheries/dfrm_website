@@ -5,7 +5,7 @@
   <h1>{{ data?.name }}</h1>
   <div class="container my-5">
     <!-- <pre><p>{{ data?.description }}</p></pre> -->
-    <app-html-sanitizer [html]="data?.description"></app-html-sanitizer>
+    <app-html-sanitizer [html]="$safeNavigationMigration(data?.description)"></app-html-sanitizer>
   </div>
   <h2 class="divider gradient-hr my-5"></h2>
   <p>Street Address: {{ data?.street_address }}</p>
@@ -16,15 +16,15 @@
 <div class="employee-bar">
   @if (data?.manager && data?.manager.email !== '') {
     <app-employee-card
-    [data]="data?.manager"></app-employee-card>
+    [data]="$safeNavigationMigration(data?.manager)"></app-employee-card>
   }
   @if (data?.assistant && data?.deputy.email !== '') {
     <app-employee-card
-    [data]="data?.deputy"></app-employee-card>
+    [data]="$safeNavigationMigration(data?.deputy)"></app-employee-card>
   }
   @if (data?.assistant && data?.assistant.email !== '') {
     <app-employee-card
-    [data]="data?.assistant"></app-employee-card>
+    [data]="$safeNavigationMigration(data?.assistant)"></app-employee-card>
   }
 </div>
 

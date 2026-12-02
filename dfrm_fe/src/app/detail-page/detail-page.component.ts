@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { getRouteType, getRouteSlug } from 'src/_utilities/route-utils';
 import { buildImageUrl } from 'src/_utilities/buildImageUrl';
@@ -10,6 +10,7 @@ import { Task } from 'src/_models/interfaces';
 @Component({
     selector: 'app-detail-page',
     templateUrl: './detail-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DetailPageComponent implements OnInit {
