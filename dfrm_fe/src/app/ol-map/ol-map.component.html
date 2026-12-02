@@ -5,7 +5,8 @@
 </div>
 
 
-<app-facility-popup
-  *ngIf="selectedFacility"
-  [facility]="selectedFacility">
-</app-facility-popup>
+@if (selectedFacility) {
+  <app-facility-popup
+    [facility]="selectedFacility">
+  </app-facility-popup>
+}

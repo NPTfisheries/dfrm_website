@@ -5,11 +5,13 @@
     class="form-control"
     (change)="onFileChange($event)"
     [ngClass]="{ 'is-invalid': isInvalid }"
-  />
+    />
 
-  <div *ngIf="isInvalid" class="invalid-feedback">
-    <ng-container *ngFor="let error of errorMessages">
-      <div>{{ error }}</div>
-    </ng-container>
+    @if (isInvalid) {
+      <div class="invalid-feedback">
+        @for (error of errorMessages; track error) {
+          <div>{{ error }}</div>
+        }
+      </div>
+    }
   </div>
-</div>

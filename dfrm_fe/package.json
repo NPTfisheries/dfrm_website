@@ -11,17 +11,17 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^20.3.36",
-    "@angular/common": "^20.3.36",
-    "@angular/compiler": "^20.3.36",
-    "@angular/core": "^20.3.36",
-    "@angular/forms": "^20.3.36",
-    "@angular/platform-browser": "^20.3.36",
-    "@angular/platform-browser-dynamic": "^20.3.36",
-    "@angular/router": "^20.3.36",
+    "@angular/animations": "^21.2.27",
+    "@angular/common": "^21.2.27",
+    "@angular/compiler": "^21.2.27",
+    "@angular/core": "^21.2.27",
+    "@angular/forms": "^21.2.27",
+    "@angular/platform-browser": "^21.2.27",
+    "@angular/platform-browser-dynamic": "^21.2.27",
+    "@angular/router": "^21.2.27",
     "@fortawesome/fontawesome-free": "^6.4.2",
-    "@ng-bootstrap/ng-bootstrap": "^19.0.1",
-    "@ng-select/ng-select": "^20.7.0",
+    "@ng-bootstrap/ng-bootstrap": "^20.0.0",
+    "@ng-select/ng-select": "^21.8.2",
     "@popperjs/core": "^2.11.8",
     "@types/jwt-decode": "^3.1.0",
     "@types/leaflet": "^1.9.4",
@@ -38,10 +38,10 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular/build": "^20.3.43",
-    "@angular/cli": "~20.3.43",
-    "@angular/compiler-cli": "^20.3.36",
-    "@angular/localize": "^20.3.36",
+    "@angular/build": "^21.2.31",
+    "@angular/cli": "~21.2.31",
+    "@angular/compiler-cli": "^21.2.27",
+    "@angular/localize": "^21.2.27",
     "@types/jasmine": "~4.3.0",
     "jasmine-core": "~4.5.0",
     "karma": "~6.4.0",
@@ -49,6 +49,6 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
-    "typescript": "~5.8.3"
+    "typescript": "~5.9.3"
   }
 }

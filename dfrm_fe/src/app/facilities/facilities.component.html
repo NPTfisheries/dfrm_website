@@ -1,3 +1,5 @@
 <!-- <app-map [facilities]="list" (facilitySlug)="navToFacility($event)"></app-map> -->
 
-<app-ol-map *ngIf="list" [facilities]="list" ></app-ol-map>
+@if (list) {
+  <app-ol-map [facilities]="list" ></app-ol-map>
+}

@@ -19,7 +19,9 @@ import { ImageService } from 'src/_services/image.service';
 @Component({
     selector: 'app-edit-button-renderer',
     template: `<div class="icon-wrapper d-flex align-items-center" >
-                <i (click)="onEditClick()" *ngIf="renderButton()" class="fa-regular fa-pen-to-square ag-clickable"></i></div>`,
+                  @if (renderButton()) {
+                    <i (click)="onEditClick()" class="fa-regular fa-pen-to-square ag-clickable"></i>
+                  }</div>`,
     styleUrls: ['../renderers.css'],
     standalone: false
 })

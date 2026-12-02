@@ -11,7 +11,9 @@ import { AuthService } from 'src/_services/auth.service';
 @Component({
     selector: 'app-delete-button-renderer',
     template: `<div class="icon-wrapper">
-                <i (click)="onDeleteClick()" *ngIf="renderButton()" class="fa-regular fa-trash-can ag-clickable"></i></div>`,
+                  @if (renderButton()) {
+                    <i (click)="onDeleteClick()" class="fa-regular fa-trash-can ag-clickable"></i>
+                  }</div>`,
     styleUrls: ['../renderers.css'],
     standalone: false
 })
