@@ -9,7 +9,6 @@ import { ColDef, ColGroupDef } from "ag-grid-community";
 import { professionalAccess, managerAccess, projectleaderAccess } from "src/_utilities/permission-util";
 import { formatPhone } from "src/_utilities/formatPhone";
 import { BooleanRendererComponent } from "src/_renderers/boolean-renderer/boolean-renderer.component";
-import TextAlign from "ngx-editor/lib/commands/TextAlign";
 
 // COLUMN DEFINITIONS ARE FOR AG GRID
 

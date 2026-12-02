@@ -20,7 +20,7 @@ export class DynamicFormInputComponent implements OnInit {
   @Input() form!: FormGroup;
 
   imagePreview: string | undefined;
-  items!: any[] | null; // ng-select doesn't cooperate w/ input.options
+  items: readonly unknown[] = [];
   bind_label: string = 'name';
 
   constructor(
