@@ -1,4 +1,4 @@
-<div class="container my-5">
+<div class="container my-5" [formGroup]="activityEditForm">
   @if (activity?.id) {
     <h1 class="dfrm-page-title text-center">
     Activity {{activity?.id}}: {{ taskName() }}</h1>

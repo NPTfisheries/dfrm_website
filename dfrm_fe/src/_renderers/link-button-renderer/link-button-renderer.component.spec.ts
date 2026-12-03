@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { LinkButtonRendererComponent } from './link-button-renderer.component';
 
@@ -9,7 +10,8 @@ describe('LinkButtonRendererComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [LinkButtonRendererComponent]
+            declarations: [LinkButtonRendererComponent],
+            providers: [provideRouter([])],
         })
             .compileComponents();
 
