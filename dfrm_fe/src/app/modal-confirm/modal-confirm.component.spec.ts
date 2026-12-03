@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
+import { AppModule } from '../app.module';
 import { ModalConfirmComponent } from './modal-confirm.component';
 
 describe('ModalConfirmComponent', () => {
@@ -9,8 +11,10 @@ describe('ModalConfirmComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            declarations: [ModalConfirmComponent]
+            imports: [AppModule],
+            providers: [NgbActiveModal],
         });
+
         fixture = TestBed.createComponent(ModalConfirmComponent);
         component = fixture.componentInstance;
         fixture.detectChanges();

@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
+import { AppModule } from '../../app.module';
 import { ImageUploadComponent } from './image-upload.component';
 
 describe('ImageUploadComponent', () => {
@@ -9,9 +11,9 @@ describe('ImageUploadComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [ImageUploadComponent]
-        })
-            .compileComponents();
+            imports: [AppModule],
+            providers: [NgbActiveModal],
+        }).compileComponents();
 
         fixture = TestBed.createComponent(ImageUploadComponent);
         component = fixture.componentInstance;

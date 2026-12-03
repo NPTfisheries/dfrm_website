@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
+import { AppModule } from '../../app.module';
 import { PasswordUpdateComponent } from './password-update.component';
 
 describe('PasswordUpdateComponent', () => {
@@ -9,9 +11,9 @@ describe('PasswordUpdateComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [PasswordUpdateComponent]
-        })
-            .compileComponents();
+            imports: [AppModule],
+            providers: [NgbActiveModal],
+        }).compileComponents();
 
         fixture = TestBed.createComponent(PasswordUpdateComponent);
         component = fixture.componentInstance;
