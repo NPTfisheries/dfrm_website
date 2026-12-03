@@ -1,21 +1,22 @@
+import { beforeEach, describe, expect, it } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ModalConfirmComponent } from './modal-confirm.component';
 
 describe('ModalConfirmComponent', () => {
-  let component: ModalConfirmComponent;
-  let fixture: ComponentFixture<ModalConfirmComponent>;
+    let component: ModalConfirmComponent;
+    let fixture: ComponentFixture<ModalConfirmComponent>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [ModalConfirmComponent]
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            declarations: [ModalConfirmComponent]
+        });
+        fixture = TestBed.createComponent(ModalConfirmComponent);
+        component = fixture.componentInstance;
+        fixture.detectChanges();
     });
-    fixture = TestBed.createComponent(ModalConfirmComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    it('should create', () => {
+        expect(component).toBeTruthy();
+    });
 });

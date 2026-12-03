@@ -1,21 +1,22 @@
+import { beforeEach, describe, expect, it } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DataEntryComponent } from './data-entry.component';
 
 describe('DataEntryComponent', () => {
-  let component: DataEntryComponent;
-  let fixture: ComponentFixture<DataEntryComponent>;
+    let component: DataEntryComponent;
+    let fixture: ComponentFixture<DataEntryComponent>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [DataEntryComponent]
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            declarations: [DataEntryComponent]
+        });
+        fixture = TestBed.createComponent(DataEntryComponent);
+        component = fixture.componentInstance;
+        fixture.detectChanges();
     });
-    fixture = TestBed.createComponent(DataEntryComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    it('should create', () => {
+        expect(component).toBeTruthy();
+    });
 });

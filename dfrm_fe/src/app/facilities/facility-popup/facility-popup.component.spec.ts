@@ -1,21 +1,22 @@
+import { beforeEach, describe, expect, it } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FacilityPopupComponent } from './facility-popup.component';
 
 describe('FacilityPopupComponent', () => {
-  let component: FacilityPopupComponent;
-  let fixture: ComponentFixture<FacilityPopupComponent>;
+    let component: FacilityPopupComponent;
+    let fixture: ComponentFixture<FacilityPopupComponent>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [FacilityPopupComponent]
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            declarations: [FacilityPopupComponent]
+        });
+        fixture = TestBed.createComponent(FacilityPopupComponent);
+        component = fixture.componentInstance;
+        fixture.detectChanges();
     });
-    fixture = TestBed.createComponent(FacilityPopupComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    it('should create', () => {
+        expect(component).toBeTruthy();
+    });
 });

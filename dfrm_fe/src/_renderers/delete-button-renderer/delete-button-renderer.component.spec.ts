@@ -1,23 +1,24 @@
+import { beforeEach, describe, expect, it } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DeleteButtonRendererComponent } from './delete-button-renderer.component';
 
 describe('DeleteButtonRendererComponent', () => {
-  let component: DeleteButtonRendererComponent;
-  let fixture: ComponentFixture<DeleteButtonRendererComponent>;
+    let component: DeleteButtonRendererComponent;
+    let fixture: ComponentFixture<DeleteButtonRendererComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ DeleteButtonRendererComponent ]
-    })
-    .compileComponents();
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            declarations: [DeleteButtonRendererComponent]
+        })
+            .compileComponents();
 
-    fixture = TestBed.createComponent(DeleteButtonRendererComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+        fixture = TestBed.createComponent(DeleteButtonRendererComponent);
+        component = fixture.componentInstance;
+        fixture.detectChanges();
+    });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    it('should create', () => {
+        expect(component).toBeTruthy();
+    });
 });

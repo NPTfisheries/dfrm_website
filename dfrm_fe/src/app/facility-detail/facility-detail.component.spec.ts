@@ -1,23 +1,24 @@
+import { beforeEach, describe, expect, it } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FacilityDetailComponent } from './facility-detail.component';
 
 describe('FacilityDetailComponent', () => {
-  let component: FacilityDetailComponent;
-  let fixture: ComponentFixture<FacilityDetailComponent>;
+    let component: FacilityDetailComponent;
+    let fixture: ComponentFixture<FacilityDetailComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ FacilityDetailComponent ]
-    })
-    .compileComponents();
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            declarations: [FacilityDetailComponent]
+        })
+            .compileComponents();
 
-    fixture = TestBed.createComponent(FacilityDetailComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+        fixture = TestBed.createComponent(FacilityDetailComponent);
+        component = fixture.componentInstance;
+        fixture.detectChanges();
+    });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    it('should create', () => {
+        expect(component).toBeTruthy();
+    });
 });
