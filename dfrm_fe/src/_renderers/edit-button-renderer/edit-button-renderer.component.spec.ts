@@ -15,6 +15,11 @@ describe('EditButtonRendererComponent', () => {
 
         fixture = TestBed.createComponent(EditButtonRendererComponent);
         component = fixture.componentInstance;
+        component.agInit({
+            routeType: 'projects',
+            value: 'test-project',
+            data: { id: 1, slug: 'test-project' },
+        });
         fixture.detectChanges();
     });
 

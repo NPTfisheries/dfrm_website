@@ -15,6 +15,11 @@ describe('DeleteButtonRendererComponent', () => {
 
         fixture = TestBed.createComponent(DeleteButtonRendererComponent);
         component = fixture.componentInstance;
+        component.agInit({
+            routeType: 'documents',
+            value: 1,
+            data: { id: 1 },
+        });
         fixture.detectChanges();
     });
 

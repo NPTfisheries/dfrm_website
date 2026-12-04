@@ -15,6 +15,10 @@ describe('ActivityEditRendererComponent', () => {
 
         fixture = TestBed.createComponent(ActivityEditRendererComponent);
         component = fixture.componentInstance;
+        component.agInit({
+            value: 1,
+            data: { activity_id: 1, task: { id: 2 } },
+        });
         fixture.detectChanges();
     });
 

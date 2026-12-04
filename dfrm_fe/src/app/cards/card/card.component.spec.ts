@@ -14,6 +14,13 @@ describe('CardComponent', () => {
             .compileComponents();
 
         fixture = TestBed.createComponent(CardComponent);
+        fixture.componentRef.setInput('routeType', 'projects');
+        fixture.componentRef.setInput('data', {
+            slug: 'test-project',
+            name: 'Test Project',
+            img_card: { image: '/media/images/default.jpg' },
+            project_leader: [],
+        });
         component = fixture.componentInstance;
         fixture.detectChanges();
     });

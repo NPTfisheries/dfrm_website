@@ -12,6 +12,13 @@ describe('InvasiveSpeciesComponent', () => {
             declarations: [InvasiveSpeciesComponent]
         });
         fixture = TestBed.createComponent(InvasiveSpeciesComponent);
+        fixture.componentRef.setInput('invasive', {
+            common_name: 'Zebra mussel',
+            species_name: 'Dreissena polymorpha',
+            species_image: '/media/images/test-species.jpg',
+            image1: '/media/images/test-species-habitat.jpg',
+            image2: '/media/images/test-species-shell.jpg',
+        });
         component = fixture.componentInstance;
         fixture.detectChanges();
     });
