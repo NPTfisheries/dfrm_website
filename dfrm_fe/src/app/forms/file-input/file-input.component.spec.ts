@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { NgClass } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { FileInputComponent } from './file-input.component';
 
@@ -9,9 +11,13 @@ describe('FileInputComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            declarations: [FileInputComponent]
+            declarations: [FileInputComponent],
+            imports: [NgClass, ReactiveFormsModule],
         });
+
         fixture = TestBed.createComponent(FileInputComponent);
+        fixture.componentRef.setInput('form', new FormGroup({ document: new FormControl<File | null>(null) }));
+        fixture.componentRef.setInput('controlName', 'document');
         component = fixture.componentInstance;
         fixture.detectChanges();
     });
