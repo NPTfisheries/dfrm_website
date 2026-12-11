@@ -59,7 +59,12 @@ class ProjectSerializer(BaseModelSerializer):
     project_leader = serializers.PrimaryKeyRelatedField(queryset=User.objects.all(), many=True)
     class Meta:
         model = Project
-        fields = ['id', 'department', 'slug', 'name', 'description', 'project_leader', 'img_banner', 'img_card', 'is_active', 'display']
+        fields = ['id', 'department', 'slug', 'name', 'description', 'project_leader', 'cdms_project_id', 'img_banner', 'img_card', 'is_active', 'display']
+
+    def validate_cdms_project_id(self, value):
+        if value is None:
+            return None
+        return value.strip() or None
 
     def to_representation(self, instance):
         # Override field representation for GET requests
