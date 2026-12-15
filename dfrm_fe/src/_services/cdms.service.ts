@@ -1,13 +1,12 @@
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
+import { environment } from "src/environments/environment";
 
 @Injectable({ providedIn: 'root' })
 export class CdmsService {
 
-    // apiUrl: string = 'https://npt-cdms.nezperce.org';
-    apiUrl: string = ''; // necessary for proxy to function (dev)
-    apiVersion: string = '/services/api/v1/';
+    cdmsApiUrl: string = environment.cdmsApiUrl;
     authCookie!: string;
 
     allowed_datastores = [78, 79, 85, 86, 92, 97, 99, 100, 102, 103, 104, 107, 110, 111, 113, 122] // Age: 80
@@ -22,7 +21,7 @@ export class CdmsService {
 
     login(username: string, api_key: string) {
         const endpoint = 'account/login';
-        const reqUrl = `${this.apiUrl}${this.apiVersion}${endpoint}`;
+        const reqUrl = `${this.cdmsApiUrl}${endpoint}`;
         const body = { Username: username, Password: api_key };
         const headers = new HttpHeaders({
             'Prefer': 'respond-async',
@@ -104,7 +103,7 @@ export class CdmsService {
 
     // CDMS queries
     getDatastoreView(datastoreId: number, projectId?: string): Observable<any> {
-        const reqUrl = `${this.apiUrl}${this.apiVersion}npt/getfulldatasetview`;
+        const reqUrl = `${this.cdmsApiUrl}npt/getfulldatasetview`;
         let params = new HttpParams().set('id', datastoreId);
 
         if (projectId) {
@@ -189,8 +188,8 @@ export class CdmsService {
 
 
     // helper
-    get(endpoint: string, params?: { [key: string]: any }) {
-        const reqUrl = `${this.apiUrl}${this.apiVersion}${endpoint}`;
+    get(endpoint: string, params?: { [key: string]: any }, withCredentials: boolean = false) {
+        const reqUrl = `${this.cdmsApiUrl}${endpoint}`;
 
         let requestParams = new HttpParams();
         if (params) {
@@ -203,7 +202,7 @@ export class CdmsService {
 
         // return this.http.get(reqUrl, { params: requestParams, observe: 'response', withCredentials: true }).pipe(
         // observe:'response' breaks localhost for some reason. 
-        return this.http.get(reqUrl, { params: requestParams, withCredentials: true }).pipe(
+        return this.http.get(reqUrl, { params: requestParams, withCredentials }).pipe(
                 map((response: any) => {
                 return response;
             })

@@ -1,12 +1,18 @@
 import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler } from '@angular/common/http';
 import { AuthService } from 'src/_services/auth.service';
+import { environment } from 'src/environments/environment';
 
 @Injectable()
 export class CustomHttpInterceptor implements HttpInterceptor {
     constructor(private authService: AuthService) {}
 
     intercept(request: HttpRequest<any>, next: HttpHandler) {
+        const djangoApiBase = `${environment.apiUrl}${environment.apiVersion}`;
+        if (!request.url.startsWith(djangoApiBase)) {
+            return next.handle(request);
+        }
+
         const token = this.authService.getToken();
 
         if(!token) {
