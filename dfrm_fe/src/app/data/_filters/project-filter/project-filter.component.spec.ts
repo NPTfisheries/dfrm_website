@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 
 import { ProjectFilterComponent } from './project-filter.component';
+import { environment } from 'src/environments/environment';
 
 describe('ProjectFilterComponent', () => {
     let component: ProjectFilterComponent;
@@ -24,7 +25,7 @@ describe('ProjectFilterComponent', () => {
         fixture.detectChanges();
 
         const http = TestBed.inject(HttpTestingController);
-        http.expectOne('/services/api/v1/dataset/getdatasetslist').flush([{ Id: 1, DatastoreId: 1, ProjectName: 'Test Project' }]);
+        http.expectOne(`${environment.cdmsApiUrl}dataset/getdatasetslist`).flush([{ Id: 1, DatastoreId: 1, ProjectName: 'Test Project' }]);
         fixture.detectChanges();
     });
 
