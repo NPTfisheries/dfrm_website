@@ -1,0 +1,140 @@
+<section class="cdms-section">
+  <div class="divider gradient-hr" aria-hidden="true"></div>
+  <h2 class="bar-title">Project Data (CDMS)</h2>
+
+  <div class="cdms-section__backdrop">
+    <div class="container py-5">
+      <div class="cdms-panel rounded-border">
+        <div class="cdms-panel__header">
+          <div>
+            <h3 class="cdms-panel__title text-yellow">Datasets</h3>
+            <p class="cdms-panel__hint text-lightgray">
+              Select a dataset row below to view its activity records.
+            </p>
+          </div>
+          @if (!datasetsLoading() && !datasetsError() && !datasetsRestricted()) {
+            <span class="cdms-badge">
+              {{ datasets().length }} {{ datasets().length === 1 ? 'Dataset' : 'Datasets' }}
+            </span>
+          }
+        </div>
+
+        @if (datasetsRestricted()) {
+          <output class="cdms-notice">
+            CDMS datasets for this project are not publicly accessible.
+          </output>
+        } @else {
+          <app-data-grid
+            [config]="datasetsGridConfig"
+            [rowData]="datasets()"
+            [loading]="datasetsLoading()"
+            [error]="datasetsError()"
+          />
+        }
+      </div>
+
+      @if (selectedDataset(); as dataset) {
+        <div class="cdms-panel cdms-panel--activities rounded-border mt-4">
+          <div class="cdms-panel__header">
+            <div class="cdms-panel__title-group">
+              <div class="cdms-panel__title-row">
+                <h3 class="cdms-panel__title text-yellow">{{ dataset.Name }}</h3>
+                @if (dataset.Datastore?.Name) {
+                  <span class="cdms-badge cdms-badge--secondary">{{ dataset.Datastore?.Name }}</span>
+                }
+                @if (!activitiesLoading() && !activitiesError() && !activitiesRestricted()) {
+                  <span class="cdms-badge">
+                    {{ activities().length }} {{ activities().length === 1 ? 'Activity' : 'Activities' }}
+                  </span>
+                }
+              </div>
+              @if (dataset.Description) {
+                <p class="cdms-panel__hint text-lightgray">{{ dataset.Description }}</p>
+              }
+              <p class="cdms-panel__hint text-lightgray">
+                Select an activity row below to view its header summary and detail records.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="dfrm-button-small"
+              (click)="clearSelectedDataset()"
+              aria-label="Close activities panel"
+            >
+              Close
+            </button>
+          </div>
+
+          @if (activitiesRestricted()) {
+            <output class="cdms-notice">
+              Activity data is restricted for this dataset. Only dataset metadata is publicly available.
+            </output>
+          } @else if (activitiesGridConfig(); as activityConfig) {
+            <app-data-grid
+              [config]="activityConfig"
+              [rowData]="activities()"
+              [loading]="activitiesLoading()"
+              [error]="activitiesError()"
+            />
+          }
+        </div>
+      }
+
+      @if (selectedActivityId(); as activityId) {
+        <div class="cdms-panel cdms-panel--records rounded-border mt-4">
+          <div class="cdms-panel__header">
+            <div class="cdms-panel__title-group">
+              <div class="cdms-panel__title-row">
+                <h3 class="cdms-panel__title text-yellow">
+                  Activity Records: {{ selectedActivityLabel() }}
+                </h3>
+                <span class="cdms-badge cdms-badge--secondary">Activity #{{ activityId }}</span>
+                @if (!activityDetailsLoading() && !activityDetailsError() && !activityDetailsRestricted()) {
+                  <span class="cdms-badge">
+                    {{ activityDetails().length }} {{ activityDetails().length === 1 ? 'Record' : 'Records' }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="dfrm-button-small"
+              (click)="clearSelectedActivity()"
+              aria-label="Close activity records panel"
+            >
+              Close
+            </button>
+          </div>
+
+          @if (activityDetailsRestricted()) {
+            <output class="cdms-notice">
+              Detail records are restricted for this activity.
+            </output>
+          } @else {
+            @if (!activityDetailsLoading() && activityHeaderSummary().length) {
+              <dl class="cdms-summary">
+                @for (item of activityHeaderSummary(); track item.label) {
+                  <div class="cdms-summary__item">
+                    <dt class="cdms-summary__label">{{ item.label }}</dt>
+                    <dd class="cdms-summary__value">{{ item.value }}</dd>
+                  </div>
+                }
+              </dl>
+            }
+
+            @if (activityDetailsGridConfig(); as detailsConfig) {
+              <app-data-grid
+                [config]="detailsConfig"
+                [rowData]="activityDetails()"
+                [loading]="activityDetailsLoading()"
+                [error]="activityDetailsError()"
+              />
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

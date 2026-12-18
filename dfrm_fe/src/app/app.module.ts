@@ -11,6 +11,8 @@ import { AppRoutingModule } from './app.routing.module';
 
 import { AppComponent } from './app.component';
 import { AlertComponent } from 'src/_components/alert/alert.component';
+import { DataGridComponent } from 'src/_components/data-grid/data-grid.component';
+import { CdmsProjectDataComponent } from './detail-page/cdms-project-data/cdms-project-data.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { LoginComponent } from './forms/login/login.component';
 import { HomeComponent } from './home/home.component';
@@ -134,7 +136,9 @@ import { InvasiveSpeciesComponent } from './invasives/invasive-species/invasive-
         NgbModule,
         ReactiveFormsModule,
         AgGridModule,
-        NgxEditorModule], providers: [
+        NgxEditorModule,
+        DataGridComponent,
+        CdmsProjectDataComponent], providers: [
         // services with @Injectable({ providedIn: 'root' }) don't need to be listed here. They are singleton, available throughout app.
         {
             provide: HTTP_INTERCEPTORS,
