@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { environment } from "src/environments/environment";
+import type { CdmsActivityData, CdmsActivityRow, CdmsDataset } from "src/_models/cdms.models";
 
 @Injectable({ providedIn: 'root' })
 export class CdmsService {
@@ -95,10 +96,16 @@ export class CdmsService {
         );
     }
 
-    getProjectDatasets(projectId: number) {
-        let params = { 'id': projectId };
+    getProjectDatasets(projectId: number | string): Observable<CdmsDataset[]> {
+        return this.get(`project/getprojectdatasets/${projectId}`);
+    }
 
-        return this.get('project/getprojectdatasets', params);
+    getDatasetActivitiesView(datasetId: number): Observable<CdmsActivityRow[]> {
+        return this.get(`activity/getdatasetactivitiesview/${datasetId}`);
+    }
+
+    getDatasetActivityData(activityId: number): Observable<CdmsActivityData> {
+        return this.get(`activity/getdatasetactivitydata/${activityId}`);
     }
 
     // CDMS queries

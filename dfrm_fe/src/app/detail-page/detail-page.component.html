@@ -56,3 +56,10 @@
       }
     </div>
   }
+
+  @if (routeType === 'projects' && data?.cdms_project_id) {
+    <app-cdms-project-data
+      [cdmsProjectId]="data.cdms_project_id"
+      [projectName]="data?.name || ''"
+    ></app-cdms-project-data>
+  }

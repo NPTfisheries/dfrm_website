@@ -61,6 +61,7 @@ export interface Division {
 }
 
 export interface Project {
+    cdms_project_id?: string | null;
     department?: number | Department;
     description?: string;
     display?: boolean;

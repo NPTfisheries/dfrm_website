@@ -1,0 +1,100 @@
+<section
+  class="data-grid"
+  [class.data-grid--embedded]="config().embedded"
+  [attr.aria-busy]="loadingOverlayContent() ? null : loading()"
+>
+  @if (config().title || config().subtitle || config().topMessage || config().topRightButtons?.length) {
+    <div class="data-grid__header" [class.data-grid__header--message-only]="config().topMessageOnly">
+      <div class="data-grid__copy">
+        @if (!config().topMessageOnly && config().title) {
+          <h2 class="data-grid__title">{{ config().title }}</h2>
+        }
+
+        @if (!config().topMessageOnly && config().subtitle) {
+          <p class="data-grid__subtitle">{{ config().subtitle }}</p>
+        }
+
+        @if (config().topMessage) {
+          <p
+            class="data-grid__message"
+            [class.data-grid__message--solo]="config().topMessageOnly"
+          >
+            {{ config().topMessage }}
+          </p>
+        }
+      </div>
+
+      @if (config().topRightButtons?.length) {
+        <div class="data-grid__actions" role="toolbar" aria-label="Grid actions">
+          @for (button of config().topRightButtons; track button.label) {
+            <button
+              type="button"
+              [class]="button.variant === 'secondary' ? 'dfrm-button-invert' : 'dfrm-button'"
+              [disabled]="button.disabled"
+              [title]="button.title || button.label"
+              [attr.aria-label]="button.ariaLabel || button.label"
+              (click)="button.onClick()"
+            >
+              {{ button.label }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  @if (error()) {
+    <div class="alert alert-danger data-grid__error" role="alert">{{ error() }}</div>
+  } @else {
+    <div
+      class="data-grid__shell"
+      [style.height.px]="config().domLayout === 'autoHeight' ? null : (config().gridHeight || gridDefaults.defaultHeightPx)"
+    >
+      <ag-grid-angular
+        class="data-grid__grid"
+        [ngClass]="gridThemeClass()"
+        [columnDefs]="config().columnDefs"
+        [defaultColDef]="defaultColDef()"
+        [rowData]="rowData()"
+        [loading]="loading()"
+        [domLayout]="config().domLayout ?? 'normal'"
+        [getRowStyle]="config().getRowStyle"
+        [rowClassRules]="config().rowClassRules"
+        [animateRows]="true"
+        [pagination]="paginationEnabled()"
+        [paginationPageSize]="paginationPageSize()"
+        [paginationPageSizeSelector]="paginationPageSizeSelector()"
+        [suppressMultiSort]="config().suppressMultiSort ?? false"
+        [selection]="config().selection"
+        [selectionColumnDef]="config().selectionColumnDef"
+        [getRowId]="config().getRowId"
+        [suppressCellFocus]="config().suppressCellFocus ?? true"
+        [stopEditingWhenCellsLoseFocus]="config().stopEditingWhenCellsLoseFocus ?? false"
+        [tooltipShowDelay]="gridDefaults.tooltipDelayMs"
+        [overlayLoadingTemplate]="loadingOverlayTemplate"
+        [loadingOverlayComponent]="loadingOverlayContent() ? templateLoadingOverlay : undefined"
+        [loadingOverlayComponentParams]="loadingOverlayContent() ? { content: loadingOverlayContent() } : undefined"
+        (gridReady)="onGridReady($event)"
+        (modelUpdated)="config().onModelUpdated?.($event)"
+        (rowClicked)="onRowClicked($event)"
+        (selectionChanged)="config().onSelectionChanged?.($event)"
+        (rowDataUpdated)="config().onRowDataUpdated?.($event)"
+        (rowDoubleClicked)="config().onRowDoubleClicked?.($event)"
+        (cellValueChanged)="config().onCellValueChanged?.($event)"
+        (cellFocused)="config().onCellFocused?.($event)"
+        (filterModified)="config().onFilterModified?.($event)"
+        (filterChanged)="config().onFilterChanged?.($event)"
+      />
+    </div>
+
+    @if (!loading() || config().showFooterWhileLoading) {
+      <div class="data-grid__footer">
+        {{ footerMessage() }}
+      </div>
+    }
+
+    @if (!loading() && !rowData().length) {
+      <p class="data-grid__status">{{ config().noDataMessage || 'No data found.' }}</p>
+    }
+  }
+</section>
