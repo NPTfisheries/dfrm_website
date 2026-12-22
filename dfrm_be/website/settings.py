@@ -82,6 +82,9 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# Send Referer on cross-origin requests so OpenStreetMap tiles (default OSMWidget) are not blocked with 403
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+
 if env('MODE') == 'Dev':
     DEBUG = True
     CORS_ALLOWED_ORIGINS = env('CORS_ALLOWED_ORIGINS_DEV').split(',')
