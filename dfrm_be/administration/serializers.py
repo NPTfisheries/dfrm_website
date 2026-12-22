@@ -3,6 +3,8 @@ from guardian.shortcuts import assign_perm, remove_perm
 from common.serializers import MetaModelSerializer, BaseModelSerializer, ObjectLookUpSerializer
 from account.serializers import UserSerializer
 from files.serializers import ImageSerializer
+from location.models import Location
+from location.serializers import LocationSerializer
 from account.models import User
 from django.contrib.auth.models import Permission
 from administration.models import Department, Division, Project, Task, Facility
@@ -57,9 +59,11 @@ class DivisionSerializer(BaseAdminSerializer):
 
 class ProjectSerializer(BaseModelSerializer):
     project_leader = serializers.PrimaryKeyRelatedField(queryset=User.objects.all(), many=True)
+    locations = serializers.PrimaryKeyRelatedField(queryset=Location.objects.all(), many=True, required=False)
+
     class Meta:
         model = Project
-        fields = ['id', 'department', 'slug', 'name', 'description', 'project_leader', 'cdms_project_id', 'img_banner', 'img_card', 'is_active', 'display']
+        fields = ['id', 'department', 'slug', 'name', 'description', 'project_leader', 'locations', 'cdms_project_id', 'img_banner', 'img_card', 'is_active', 'display']
 
     def validate_cdms_project_id(self, value):
         if value is None:
@@ -72,6 +76,7 @@ class ProjectSerializer(BaseModelSerializer):
             return {
                 **super().to_representation(instance),
                 'project_leader': UserSerializer(instance.project_leader.all(), many=True).data,
+                'locations': LocationSerializer(instance.locations.all(), many=True).data['features'],
                 'img_banner': ImageSerializer(instance.img_banner).data,
                 'img_card': ImageSerializer(instance.img_card).data
             }
@@ -80,16 +85,19 @@ class ProjectSerializer(BaseModelSerializer):
     def create(self, validated_data):
         user = self.context['request'].user
         ids = validated_data.pop('project_leader')
+        locations = validated_data.pop('locations', [])
         instance = super().create(validated_data)
         perm = Permission.objects.get(codename='change_project')
         assign_perm(perm, user, instance)
         for id in ids:
             assign_perm(perm, id, instance)
         instance.project_leader.set(ids)
+        instance.locations.set(locations)
         return instance
 
     def update(self, instance, validated_data):
         new_pls = validated_data.pop('project_leader', [])
+        locations = validated_data.pop('locations', None)
         perm = Permission.objects.get(codename='change_project')
 
         old_pls = instance.project_leader.all()
@@ -102,6 +110,8 @@ class ProjectSerializer(BaseModelSerializer):
 
         instance = super().update(instance, validated_data)
         instance.project_leader.set(new_pls)
+        if locations is not None:
+            instance.locations.set(locations)
         instance.save()
         return instance
 
