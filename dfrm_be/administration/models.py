@@ -30,6 +30,7 @@ class Division(BaseAdminModel, ImageFieldsModel):
 class Project(BaseModel, ImageFieldsModel):
     department = models.ForeignKey(Department, on_delete=models.PROTECT, related_name="%(class)s_department")
     project_leader = models.ManyToManyField(User, related_name="%(class)s_projct_leads")
+    locations = models.ManyToManyField(Location, blank=True, related_name="projects")
     cdms_project_id = models.CharField("CDMS Project ID", max_length=10, null=True, blank=True, unique=True)
 
     def clean(self):
