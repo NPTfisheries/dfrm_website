@@ -12,6 +12,7 @@ import { AppRoutingModule } from './app.routing.module';
 import { AppComponent } from './app.component';
 import { AlertComponent } from 'src/_components/alert/alert.component';
 import { DataGridComponent } from 'src/_components/data-grid/data-grid.component';
+import { LocationMapComponent } from 'src/_components/location-map/location-map.component';
 import { CdmsProjectDataComponent } from './detail-page/cdms-project-data/cdms-project-data.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { LoginComponent } from './forms/login/login.component';
@@ -138,6 +139,7 @@ import { InvasiveSpeciesComponent } from './invasives/invasive-species/invasive-
         AgGridModule,
         NgxEditorModule,
         DataGridComponent,
+        LocationMapComponent,
         CdmsProjectDataComponent], providers: [
         // services with @Injectable({ providedIn: 'root' }) don't need to be listed here. They are singleton, available throughout app.
         {

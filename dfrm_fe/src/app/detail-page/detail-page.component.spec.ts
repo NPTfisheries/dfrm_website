@@ -39,6 +39,7 @@ describe('DetailPageComponent', () => {
     afterEach(() => {
         http.verify();
         vi.restoreAllMocks();
+        vi.unstubAllGlobals();
     });
 
     it('should create and omit CDMS section when project has no cdms_project_id', async () => {
@@ -55,5 +56,37 @@ describe('DetailPageComponent', () => {
         fixture.detectChanges();
 
         expect((fixture.nativeElement as HTMLElement).querySelector('app-cdms-project-data')).not.toBeNull();
+    });
+
+    it('should omit the location map when the project has no locations', async () => {
+        await setupWithProject({ id: 1, slug: 'test-project', name: 'Test Project', locations: [] });
+
+        expect((fixture.nativeElement as HTMLElement).querySelector('app-location-map')).toBeNull();
+    });
+
+    it('should render the location map when the project has locations', async () => {
+        // jsdom does not implement the resize observer OpenLayers uses to track the map container.
+        vi.stubGlobal('ResizeObserver', class {
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+        });
+
+        await setupWithProject({
+            id: 1,
+            slug: 'test-project',
+            name: 'Test Project',
+            locations: [
+                {
+                    id: 7,
+                    type: 'Feature',
+                    geometry: { type: 'Point', coordinates: [-116.5, 45.75] },
+                    properties: { name: 'Lower Weir' },
+                },
+            ],
+        });
+
+        const map = (fixture.nativeElement as HTMLElement).querySelector('app-location-map');
+        expect(map?.textContent).toContain('Lower Weir');
     });
 });

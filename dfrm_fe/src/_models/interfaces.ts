@@ -69,6 +69,7 @@ export interface Project {
     img_banner?: number | Image;
     img_card?: number | Image;
     is_active?: boolean;
+    locations?: LocationFeature[];
     name?: string;
     project_leader?: number[] | User[];
     slug?: string;
@@ -161,6 +162,20 @@ export interface Location {
     name?: string;
     description?: string;
     geometry?: Geometry;
+}
+
+// GeoJSON feature returned by the API for each location
+export interface LocationFeature {
+    id: number;
+    type: 'Feature';
+    geometry: {
+        type: string;
+        coordinates: unknown[]; // allow any type of coordinates (e.g., Point, LineString, Polygon)
+    };
+    properties: {
+        name: string;
+        description?: string | null;
+    };
 }
 
 export interface Instrument {
