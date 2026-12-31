@@ -37,6 +37,18 @@
     <h2 class="divider gradient-hr"></h2>
   }
 
+  @if (routeType === 'projects' && data?.locations?.length) {
+    <div>
+      <h2 class="bar-title">Project Locations</h2>
+      <div class="project-locations">
+        <div class="container py-5">
+          <app-location-map [locations]="data.locations"></app-location-map>
+        </div>
+      </div>
+      <div class="divider gradient-hr" aria-hidden="true"></div>
+    </div>
+  }
+
   @if (routeType === 'projects') {
     <div>
       @if (loadingTasks) {

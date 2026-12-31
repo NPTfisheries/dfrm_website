@@ -41,6 +41,10 @@ pre {
     align-items: center;
 }
 
+.project-locations {
+  background-color: #0d1b1f;
+}
+
 .bar-title {
     background-color: #0d1b1f;
     overflow-x:hidden;

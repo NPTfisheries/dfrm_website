@@ -1,0 +1,49 @@
+<div class="location-map">
+  <div class="location-map__list">
+    <h3 class="location-map__count text-yellow">
+      {{ locations().length }} {{ locations().length === 1 ? 'Location' : 'Locations' }}
+    </h3>
+
+    <ul class="location-map__items">
+      @for (location of locations(); track location.id) {
+        <li>
+          <button
+            type="button"
+            class="location-map__item"
+            [class.location-map__item--selected]="location.id === selectedLocation()?.id"
+            [attr.aria-pressed]="location.id === selectedLocation()?.id"
+            (click)="selectFromList(location)"
+          >
+            {{ location.properties.name }}
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div #map class="location-map__map" role="region" aria-label="Map of project locations"></div>
+
+  <div #tooltip class="location-map__tooltip">
+    @for (location of hoveredLocations(); track location.id) {
+      <div>{{ location.properties.name }}</div>
+    }
+  </div>
+
+  <div #popup class="location-map__popup">
+    @if (selectedLocation(); as location) {
+      <div class="location-map__popup-header">
+        <h4 class="location-map__popup-title text-yellow">{{ location.properties.name }}</h4>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          aria-label="Close location details"
+          (click)="closePopup()"
+        ></button>
+      </div>
+
+      @if (location.properties.description) {
+        <p class="location-map__popup-description">{{ location.properties.description }}</p>
+      }
+    }
+  </div>
+</div>
